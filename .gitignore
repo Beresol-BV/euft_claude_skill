@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.DS_Store
+# an organisation's own data, if someone runs the skill inside this repo
+.euft/

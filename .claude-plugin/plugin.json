@@ -1,0 +1,10 @@
+{
+  "name": "euft",
+  "version": "0.1.0",
+  "description": "Get an organisation ready for EU consortia on the EU Funding & Tenders Portal: PIC audit, public profile, partner-search offers and a two-page partner profile for proposal forms.",
+  "author": { "name": "Beresol BV", "url": "https://beresol.eu" },
+  "homepage": "https://github.com/Beresol-BV/euft_claude_skill",
+  "repository": "https://github.com/Beresol-BV/euft_claude_skill",
+  "license": "MIT",
+  "keywords": ["eu-funding", "funding-and-tenders", "horizon-europe", "partner-search", "consortium", "pic", "proposal"]
+}

@@ -1,0 +1,91 @@
+{
+  "_note": "FICTIONAL example: Lumen Rural Labs does not exist. /euft init copies this file to .euft/pif.json and replaces every value with TODO or with a fact the user gave. pif.py refuses to build while a TODO is left. Text fields accept **bold** and [text](https://link).",
+  "file_stem": "partner-profile",
+  "brand": {
+    "name": "Lumen Rural Labs",
+    "logo": "",
+    "logo_height_mm": 14,
+    "accent": "#2563eb",
+    "accent2": "#3b82f6",
+    "dark": "#1e293b",
+    "soft": "#eef2ff",
+    "header_bg": "#eef2ff",
+    "font": "Inter"
+  },
+  "org": {
+    "legal_name": "Lumen Rural Labs (fictional)",
+    "short_name": "Lumen",
+    "pic": "000000000",
+    "city": "Exampleville",
+    "address": "1 Example Street, 0000 Exampleville",
+    "legal_form": "Private limited company, for profit",
+    "registration": "Example Business Register, 00000000",
+    "vat": "XX000000000",
+    "statuses": "SME (self-declared). Not a research organisation, not a higher education establishment.",
+    "gep": "No (not an eligibility condition for private companies)",
+    "department": "Same as organisation",
+    "contact_name": "Alex Example",
+    "contact_role": "Managing Director",
+    "email": "eu-projects@example.org",
+    "phone": "+00 000 000 000",
+    "website": "https://example.org"
+  },
+  "lead": "Lumen Rural Labs builds open data tools that help rural communities plan local services.",
+  "figures": [["42", "municipalities served"], ["3", "open datasets"], ["5", "languages"], ["2019", "founded"]],
+  "figures_source": "Fictional figures for illustration. Real profiles: write the source and the date here.",
+  "what": "Lumen Rural Labs is a small software company. It runs an open platform where municipalities, cooperatives and citizens map local services, share data and plan together.",
+  "brings": [
+    "**Open data platform** for pilots: data collection, cleaning and publication with documented APIs.",
+    "**Participatory mapping** with residents and local businesses.",
+    "**Dashboards and indicators** for the project's monitoring and evaluation.",
+    "**Exploitation**: the platform stays online after the project."
+  ],
+  "example": {
+    "title": "Example: Exampleville valley pilot",
+    "text": "A shared map of transport, health and food services for twelve villages, maintained by the municipalities with local volunteers.",
+    "url": "https://example.org/pilot",
+    "box": "Every dataset is published under an open licence."
+  },
+  "pilot": {
+    "title": "For a rural or community pilot",
+    "items": [
+      "Map the pilot area's services with residents in two workshops.",
+      "Publish the data with an API and an open licence.",
+      "Report the indicators agreed with the partners, per pilot site."
+    ]
+  },
+  "side": {
+    "title": "Programmes we look at",
+    "items": ["Horizon Europe Cluster 6: rural communities.", "Digital Europe: data spaces.", "Interreg: cross-border services."]
+  },
+  "team": [
+    {"name": "Alex Example", "role": "Managing Director", "expertise": "rural development policy"},
+    {"name": "Sam Placeholder", "role": "Lead Engineer", "expertise": "data platforms and GIS"}
+  ],
+  "credentials": "Member of a national rural innovation network (fictional).",
+  "links": [["Website", "https://example.org"], ["Platform", "https://example.org/platform"]],
+  "roles": [
+    "**Technology developer:** the open data platform, APIs and dashboards.",
+    "**Testing and validation:** runs the platform in the pilots with local partners.",
+    "**Communication, dissemination and engagement:** participatory workshops and open publication of results."
+  ],
+  "participation": "Lumen can take part as a beneficiary, an associated partner or a subcontracted service, as the coordinator's design requires. Effort in person-months is set with the coordinator once the work plan exists.",
+  "team_text": "Core team of five: rural policy, data engineering, GIS and community facilitation.",
+  "languages_data": [
+    "Platform in English, French and Spanish; other languages as project work.",
+    "Data and API access for project partners: terms agreed in the consortium agreement.",
+    "Personal data: only what participants publish themselves; privacy policy at [example.org/privacy](https://example.org/privacy)."
+  ],
+  "achievements": [
+    {"tag": "SOFTWARE", "title": "Open service-mapping platform,", "text": "used by 42 municipalities (fictional)."},
+    {"tag": "DATASET", "title": "Rural services dataset", "text": "for three regions, under an open licence."},
+    {"tag": "SERVICE", "title": "Participatory mapping workshops", "text": "with residents and local businesses."}
+  ],
+  "previous": [
+    "**Exampleville valley pilot** (regional programme, 2024 to 2026): shared map of local services.",
+    "**EU projects:** registered on the Funding & Tenders Portal; no EU-funded project yet."
+  ],
+  "infrastructure": "The platform's hosting, its open APIs and the data pipeline that keeps the datasets current.",
+  "partb": "Lumen Rural Labs (fictional SME) builds open data tools for rural communities and runs a service-mapping platform used by municipalities. Its team combines rural policy, data engineering and community facilitation. In the project, Lumen provides the data platform for the pilots, runs participatory mapping with residents and reports the agreed indicators.",
+  "note": "Fictional organisation, for illustration only."
+}

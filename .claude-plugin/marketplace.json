@@ -1,0 +1,15 @@
+{
+  "name": "beresol",
+  "description": "Claude plugins by Beresol: open-source tools for working with the EU.",
+  "owner": {
+    "name": "Beresol BV",
+    "url": "https://beresol.eu"
+  },
+  "plugins": [
+    {
+      "name": "euft",
+      "source": "./",
+      "description": "EU Funding & Tenders Portal: be found and chosen by EU project coordinators."
+    }
+  ]
+}
