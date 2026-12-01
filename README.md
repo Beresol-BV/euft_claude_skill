@@ -59,7 +59,7 @@ skill works in guided mode (see below).
 
 ## Requirements
 
-- Python 3.9 or newer. `euft.py` uses only the standard library.
+- Python 3.10 or newer. `euft.py` uses only the standard library.
 - For the PDF: `pip install playwright` and `python -m playwright install chromium`. Without it `pif.py` writes the
   HTML, which you can print to PDF from any browser (A4, background graphics on).
 - An EU Login account that is a self-registrant (or LEAR) of the organisation, for the steps that change the Portal.

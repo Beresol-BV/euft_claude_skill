@@ -19,7 +19,7 @@ different from `references/portal.md`, trust the page and tell the user.
   `.euft/ORG.md` (identity, register data, approved texts, offers, decisions, log), `.euft/pif.json` (partner-profile
   content), `.euft/out/` (generated PDF). Create it with `init`. Read `.euft/ORG.md` before any other mode.
 
-Scripts (Python 3.9+, standard library; `pif.py` makes a PDF when Playwright is installed, otherwise HTML only):
+Scripts (Python 3.10+, standard library; `pif.py` makes a PDF when Playwright is installed, otherwise HTML only):
 `python3 <skill>/scripts/euft.py ...` and `python3 <skill>/scripts/pif.py ...`, where `<skill>` is this folder.
 
 ## Modes
