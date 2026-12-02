@@ -1,0 +1,89 @@
+{
+ "totalResults": 5,
+ "results": [
+  {
+   "url": "https://example.org/live",
+   "metadata": {
+    "type": [
+     "0"
+    ],
+    "title": [
+     "Live tender"
+    ],
+    "deadlineDate": [
+     "2099-03-01T16:00:59.000+0000",
+     "2099-01-15T16:00:59.000+0000"
+    ],
+    "callIdentifier": [
+     "EX/2099/OP/0001"
+    ],
+    "cftEstimatedTotalProcedureValue": [
+     "600000   EUR"
+    ],
+    "cftLeadContractingAuthorityCode": [
+     "[{\"name\":\"Example Agency\",\"isLeadAuthority\":true}]"
+    ]
+   }
+  },
+  {
+   "url": "https://example.org/live-2",
+   "metadata": {
+    "type": [
+     "0"
+    ],
+    "title": [
+     "Live tender"
+    ],
+    "deadlineDate": [
+     "2099-01-15T16:00:59.000+0000"
+    ]
+   }
+  },
+  {
+   "url": "https://example.org/small",
+   "metadata": {
+    "type": [
+     "0"
+    ],
+    "title": [
+     "Small contract"
+    ],
+    "cftEXARegistrationDeadline": [
+     "2099-02-01T12:00:00Z"
+    ],
+    "identifier": [
+     "abc-EXA"
+    ],
+    "cftLeadContractingAuthorityCode": [
+     "null"
+    ],
+    "cftEstimatedTotalProcedureValue": []
+   }
+  },
+  {
+   "url": "https://example.org/old",
+   "metadata": {
+    "type": [
+     "0"
+    ],
+    "title": [
+     "Old tender still marked open"
+    ],
+    "deadlineDate": [
+     "2022-01-15T16:00:59.000+0000"
+    ]
+   }
+  },
+  {
+   "url": "https://example.org/undated",
+   "metadata": {
+    "type": [
+     "0"
+    ],
+    "title": [
+     "Undated tender"
+    ]
+   }
+  }
+ ]
+}

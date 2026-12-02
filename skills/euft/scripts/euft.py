@@ -9,14 +9,16 @@ Usage (run with python3 -I):
   euft.py topic ID [ID ...]              topic status, deadline, ccm2Id, lowercase link, announcements link
   euft.py search WORDS [--all]           open and forthcoming topics, most relevant first; quote phrases
                                          (\"public administration\" \"artificial intelligence\"); --all: any status
+  euft.py tenders WORDS [--all]          calls for tenders (EU procurement) still open: deadline, title, buyer,
+                                         estimated value, link; --all: also past ones and those without a date
   euft.py announcements ID [ID ...] [--out FILE.json]
                                          partner-search announcements published for the topics, with the
                                          organisation names and any e-mail written in the text
   euft.py offers PIC                     the partner-search offers an organisation has published
 
 The API wants the multipart parts sent as JSON *files*
-(`query`, `languages`, `sort`), otherwise it answers "internal error". apiKey SEDIA = calls and
-topics; SEDIA_PERSON = organisations, people and partner-search announcements.
+(`query`, `languages`, `sort`), otherwise it answers "internal error". apiKey SEDIA = calls,
+topics and tenders; SEDIA_PERSON = organisations, people and partner-search announcements.
 Nothing here writes to the Portal: publishing and editing happen in the user's logged-in browser.
 """
 import json, re, sys, urllib.parse, urllib.request, uuid
@@ -126,6 +128,47 @@ def search(words, any_status=False):
           " Check fit on the topic page, then `euft.py topic ID` for the offer link.")
 
 
+def tender_row(m, today):
+    """Deadline, kind and facts of one call for tenders. Small contracts have no tender deadline yet: the buyer first
+    publishes a notice (ex-ante publicity) with a date to register interest."""
+    def dates(k):
+        v = m.get(k) or []
+        return sorted({str(x)[:10] for x in (v if isinstance(v, list) else [v]) if x})
+    kind, ds = ("tender by", dates("deadlineDate")) if dates("deadlineDate") else ("register interest by", dates("cftEXARegistrationDeadline"))
+    nxt = next((d for d in ds if d >= today), "")
+    try:
+        buyer = json.loads(g(m, "cftLeadContractingAuthorityCode") or "null")[0]["name"]
+    except (ValueError, TypeError, LookupError):
+        buyer = ""
+    v = re.fullmatch(r"(\d+)(?:\.\d+)?\s+([A-Z]{3})", str(g(m, "cftEstimatedTotalProcedureValue")))
+    return {"deadline": nxt or (ds[-1] if ds else ""), "live": bool(nxt), "kind": kind, "later": [d for d in ds if nxt and d > nxt], "buyer": buyer,
+            "value": f"{v[2]} {int(v[1]):,}" if v and int(v[1]) > 1 else "", "ref": g(m, "callIdentifier") or g(m, "identifier")}
+
+
+def tenders(words, any_status=False):
+    """Calls for tenders (type 0). The index keeps years of old ones marked open: only a future date counts as live."""
+    import datetime
+    today = datetime.date.today().isoformat()
+    must = [{"terms": {"type": ["0"]}}]
+    if not any_status:
+        must.append({"terms": {"status": ["31094501", "31094502"]}})
+    seen, dropped = set(), 0
+    for r in all_pages("SEDIA", {"bool": {"must": must}}, text=words, limit=2000):
+        m = r["metadata"]; t = tender_row(m, today); title = g(m, "title") or r.get("summary") or ""
+        key = (title.lower(), t["deadline"])
+        if key in seen:
+            continue
+        if not t["live"] and not any_status:
+            dropped += 1; continue
+        seen.add(key)
+        print(f"{t['deadline'] or '-':10} {title[:110]}")
+        kind = (t["kind"] if t["deadline"] else "no date given") + (f" (other lots: {', '.join(t['later'])})" if t["later"] else "")
+        print(f"           {kind} | {t['buyer'] or 'buyer: see the notice'} | "
+              f"{t['value'] or 'value not given'} | ref {t['ref']}\n           {r.get('url') or g(m, 'url')}")
+    print(f"\n{len(seen)} {'' if any_status else 'live '}calls for tenders for {words!r}" + ("" if any_status else f" ({dropped} past or undated entries dropped)")
+          + ". Read the tender documents on the notice before deciding; larger contracts are also on TED (ted.europa.eu).")
+
+
 def names(pics):
     out = {}
     pics = sorted(p for p in pics if p)
@@ -183,6 +226,8 @@ if __name__ == "__main__":
         topic(rest)
     elif cmd == "search":
         search(" ".join(w for w in rest if w != "--all"), "--all" in rest)
+    elif cmd == "tenders":
+        tenders(" ".join(w for w in rest if w != "--all") or "***", "--all" in rest)
     elif cmd == "announcements":
         out = rest[rest.index("--out") + 1] if "--out" in rest else None
         announcements([t for t in rest if t != "--out" and t != out], out)

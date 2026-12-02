@@ -1,6 +1,6 @@
 ---
 name: euft
-description: Get an organisation ready for EU consortia on the EU Funding & Tenders Portal. Checks the PIC, audits the Participant Register and the public partner-search profile, drafts the description, keywords and corrections for the user's approval, fills them in the user's logged-in browser or gives click-by-click steps, finds topics that fit, publishes partner-search offers, and builds the two-page partner profile (PIF) coordinators paste into proposal forms. Use when the user says "/euft", "Funding & Tenders", "F&T Portal", "PIC", "Participant Register", "partner search", "partner-search announcement", "publish an offer", "partner profile", "PIF", "find a consortium", or wants to be found by EU project coordinators.
+description: Get an organisation ready for EU consortia on the EU Funding & Tenders Portal. Checks the PIC, audits the Participant Register and the public partner-search profile, drafts the description, keywords and corrections for the user's approval, fills them in the user's logged-in browser or gives click-by-click steps, finds calls for proposals and calls for tenders that fit, publishes partner-search offers, and builds the two-page partner profile (PIF) coordinators paste into proposal forms. Use when the user says "/euft", "Funding & Tenders", "F&T Portal", "PIC", "Participant Register", "partner search", "partner-search announcement", "publish an offer", "partner profile", "PIF", "find a consortium", "EU tenders", "calls for tenders", "EU procurement", or wants to be found by EU project coordinators.
 ---
 
 # /euft: be found and chosen by EU project coordinators
@@ -30,6 +30,7 @@ Scripts (Python 3.10+, standard library; `pif.py` makes a PDF when Playwright is
 | `/euft audit` | Public record + read of every register page; gap table | No |
 | `/euft profile` | Drafts description, keywords, corrections; after approval fills and reads back | Yes, after approval |
 | `/euft topics` | Topics that fit, with deadlines and competition, for the user to pick | No |
+| `/euft tenders` | Open calls for tenders (EU procurement) that fit, with buyer, deadline and estimated value | No |
 | `/euft offers` | One partner-search offer per chosen topic | Yes, after approval |
 | `/euft pif` | The two-page partner profile (HTML, PDF) | No |
 | `/euft partners` | Who publishes on the chosen topics, and how to approach coordinators | No |
@@ -98,6 +99,17 @@ Confirm each dialog, reload, read back every field, run `euft.py org PIC` again,
 `euft.py topic ID` for status, deadline and the offer link, and `euft.py announcements ID` for how many organisations
 already offer on it. For each candidate give: the role the organisation can honestly play, deadline, single or
 two-stage, number of announcements. A short table with lowercase links; the user picks.
+
+## tenders
+
+A grant topic funds a project, usually with partners; a call for tenders buys something for the EU institution, and the
+winner is paid for a contract. `euft.py tenders '"exact phrase" word'` lists the ones with a future date: deadline,
+buyer, estimated value, reference, link. Titles can be in any EU language, so try the words of the sector in several.
+"Register interest by" means a small contract: the buyer first collects interested companies, then invites some of them.
+Lots of one tender can have different deadlines: give them all.
+For each candidate give: what is bought, buyer, deadline, value, and whether the organisation could bid alone, jointly or
+as a subcontractor. Read selection criteria (turnover, references) in the tender documents before recommending a bid, and
+say when they were not read. The user decides and submits the bid; Claude never does.
 
 ## offers
 
