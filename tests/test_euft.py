@@ -40,6 +40,23 @@ class TestEuft(unittest.TestCase):
         self.assertNotIn("STALE", out)
         self.assertIn("1 stale entries dropped", out)
 
+    def test_tenders_keep_only_future_dates(self):
+        euft.call = lambda *a, **k: json.loads((FIX / "tenders.json").read_text())
+        out = run(euft.tenders, "example")
+        self.assertEqual(out.count("Live tender"), 1)
+        self.assertIn("tender by (other lots: 2099-03-01) | Example Agency | EUR 600,000 | ref EX/2099/OP/0001", out)
+        self.assertIn("register interest by | buyer: see the notice | value not given | ref abc-EXA", out)
+        self.assertNotIn("Old tender", out)
+        self.assertNotIn("Undated", out)
+        self.assertIn("2 live calls for tenders", out)
+        self.assertIn("2 past or undated entries dropped", out)
+
+    def test_tenders_all_shows_everything(self):
+        euft.call = lambda *a, **k: json.loads((FIX / "tenders.json").read_text())
+        out = run(euft.tenders, "example", True)
+        self.assertIn("Old tender", out)
+        self.assertIn("no date given", out)
+
 
 if __name__ == "__main__":
     unittest.main()

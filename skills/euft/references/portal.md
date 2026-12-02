@@ -77,6 +77,8 @@ from this file, trust the page and tell the user.
 
 `scripts/euft.py` wraps it. The parts `query`, `languages` and `sort` go as multipart **JSON files**; plain form fields
 answer "internal error". `apiKey=SEDIA` for calls and topics (status 31094501 forthcoming, 31094502 open, 31094503
-closed; the index keeps stale topics marked open, so filter by deadline). `apiKey=SEDIA_PERSON` for organisations
+closed; the index keeps stale topics marked open, so filter by deadline). `type` 0 = calls for tenders, 1, 2 and 8 =
+topics and other funding. In December 2026 about nine in ten tenders marked open or forthcoming were past or undated:
+trust `deadlineDate`, or `cftEXARegistrationDeadline` for small contracts announced in advance. `apiKey=SEDIA_PERSON` for organisations
 (`type ORGANISATION`, by `pic`) and announcements (`type ANNOUNCEMENT`, by `topics` or `pic`). The public description
 of an organisation is not in the API: read it on the profile page.

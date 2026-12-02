@@ -1,8 +1,8 @@
 # euft: a Claude skill for the EU Funding & Tenders Portal
 
-Get your organisation found and chosen by EU project coordinators. `/euft` checks your PIC, audits your Participant
+Find EU funding and tenders that fit, and get your organisation found and chosen by EU project coordinators. `/euft` checks your PIC, audits your Participant
 Register and public partner-search profile, drafts the description, keywords and corrections for your approval,
-publishes partner-search offers on the topics that fit, and builds the two-page partner profile that coordinators
+finds calls for proposals and calls for tenders, publishes partner-search offers on the topics that fit, and builds the two-page partner profile that coordinators
 paste into proposal forms.
 
 Works for any company, association, public body or research organisation registered on the
@@ -19,6 +19,7 @@ Works for any company, association, public body or research organisation registe
 | `/euft audit` | Reads every page of your registration and lists the gaps, with the fix and the source each needs | No |
 | `/euft profile` | Drafts your public description (1,024 characters) and keywords; fills them after your yes | Yes, after your approval |
 | `/euft topics` | Finds open and forthcoming topics that fit, with deadlines and how many organisations already offer on them | No |
+| `/euft tenders` | Finds open calls for tenders (EU procurement) that fit, with buyer, deadline and estimated value | No |
 | `/euft offers` | Writes one partner-search offer per topic you pick; publishes it after your yes | Yes, after your approval |
 | `/euft pif` | Builds your two-page partner profile (PDF): page 2 follows the proposal form, Part A section 3 | No |
 | `/euft partners` | Lists who publishes on your topics and how to approach coordinators (drafts only) | No |
@@ -101,6 +102,7 @@ Add `.euft/` to your `.gitignore` if the project is public.
 ```
 python3 skills/euft/scripts/euft.py org 123456789          # your public record and the gaps visible from outside
 python3 skills/euft/scripts/euft.py search '"rural communities" data'
+python3 skills/euft/scripts/euft.py tenders 'data'
 python3 skills/euft/scripts/euft.py topic HORIZON-CL6-2027-02-COMMUNITIES-02
 python3 skills/euft/scripts/euft.py announcements HORIZON-CL6-2027-02-COMMUNITIES-02 --out announcements.json
 python3 skills/euft/scripts/euft.py offers 123456789
