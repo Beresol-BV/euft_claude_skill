@@ -1,3 +1,95 @@
-{"totalResults": 2, "results": [
-  {"metadata": {"identifier": ["HORIZON-CL6-2099-01-EXAMPLE-01"], "status": ["31094502"], "deadlineDate": ["2099-09-23T17:00:00.000+0200"], "title": ["A live example topic"]}},
-  {"metadata": {"identifier": ["HORIZON-CL6-2022-01-STALE-01"], "status": ["31094502"], "deadlineDate": ["2022-09-23T17:00:00.000+0200"], "title": ["A stale topic still marked open"]}}]}
+{
+ "totalResults": 2,
+ "results": [
+  {
+   "metadata": {
+    "identifier": [
+     "HORIZON-CL6-2099-01-EXAMPLE-01"
+    ],
+    "status": [
+     "31094502"
+    ],
+    "deadlineDate": [
+     "2099-09-23T17:00:00.000+0200"
+    ],
+    "title": [
+     "A live example topic"
+    ]
+   }
+  },
+  {
+   "metadata": {
+    "identifier": [
+     "HORIZON-CL6-2022-01-STALE-01"
+    ],
+    "status": [
+     "31094502"
+    ],
+    "deadlineDate": [
+     "2022-09-23T17:00:00.000+0200"
+    ],
+    "title": [
+     "A stale topic still marked open"
+    ]
+   }
+  },
+  {
+   "url": "https://example.org/empty",
+   "metadata": {
+    "type": [
+     "8"
+    ],
+    "identifier": [
+     "HORIZON-2099-PARENT-01"
+    ],
+    "title": [
+     "Parent topic"
+    ],
+    "status": [
+     "31094502"
+    ],
+    "deadlineDate": [
+     "2099-01-01T12:00:00.000+0000"
+    ],
+    "callccm2Id": [
+     "17001"
+    ],
+    "projectAcronym": [
+     "EXAMPLE"
+    ],
+    "callTitle": [
+     "Open call 1"
+    ]
+   }
+  },
+  {
+   "url": "https://example.org/empty",
+   "metadata": {
+    "type": [
+     "8"
+    ],
+    "identifier": [
+     "HORIZON-2099-PARENT-01"
+    ],
+    "title": [
+     "Parent topic"
+    ],
+    "status": [
+     "31094502"
+    ],
+    "deadlineDate": [
+     "2099-01-02T12:00:00.000+0000"
+    ],
+    "callccm2Id": [
+     "17002"
+    ],
+    "projectAcronym": [
+     "EXAMPLE"
+    ],
+    "callTitle": [
+     "Open call 2"
+    ]
+   }
+  }
+ ]
+}

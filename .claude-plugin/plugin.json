@@ -1,6 +1,6 @@
 {
   "name": "euft",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Get an organisation ready for EU consortia on the EU Funding & Tenders Portal: calls for proposals and tenders, PIC audit, public profile, partner-search offers and a two-page partner profile for proposal forms.",
   "author": { "name": "Beresol BV", "url": "https://beresol.eu" },
   "homepage": "https://github.com/Beresol-BV/euft_claude_skill",

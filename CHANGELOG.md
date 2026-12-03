@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 (December 2026)
+
+`euft.py search`: calls opened by funded projects (cascade funding) now show their own title and a working link, and two
+calls by the same project are no longer merged into one.
+
 ## 0.2.0 (December 2026)
 
 Calls for tenders: new `/euft tenders` mode and `euft.py tenders` command (EU procurement on the Portal, with buyer,
