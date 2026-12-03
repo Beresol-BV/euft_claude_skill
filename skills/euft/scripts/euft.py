@@ -69,6 +69,10 @@ def topic_url(tid):
     return f"{PORTAL}/opportunities/topic-details/{tid.lower()}"  # uppercase ids redirect to "Page not found"
 
 
+def cascade_url(m):
+    return f"{PORTAL}/opportunities/competitive-calls-cs/{g(m, 'callccm2Id')}"  # the index's own url uses ccm2Id: an empty page
+
+
 def org(pics):
     q = {"bool": {"must": [{"terms": {"type": ["ORGANISATION"]}}, {"terms": {"pic": pics}}]}}
     rs = call("SEDIA_PERSON", q, size=len(pics) + 5).get("results", [])
@@ -118,12 +122,16 @@ def search(words, any_status=False):
     seen, stale = set(), 0
     for r in rs:
         m = r["metadata"]; tid = g(m, "identifier"); dl = g(m, "deadlineDate")[:10]
-        if not tid or tid in seen:
+        cascade = g(m, "type") == "8"   # a funded project's own call: it carries the id of the topic that funds the project
+        key = g(m, "callccm2Id") if cascade else tid
+        if not key or key in seen:
             continue
-        seen.add(tid)
+        seen.add(key)
         if dl and dl < today and not any_status:
             stale += 1; continue
         print(f"{STATUS.get(g(m, 'status'), g(m, 'status')):11} {dl or '-':10} {tid} | {(g(m, 'title') or r.get('summary') or '')[:90]}")
+        if cascade:
+            print(f"{'':23}cascade funding by {g(m, 'projectAcronym')}: {g(m, 'callTitle')[:90]}\n{'':23}{cascade_url(m)}")
     print(f"\n{len(seen) - stale} live topics for {words!r} ({stale} stale entries dropped), most relevant first."
           " Check fit on the topic page, then `euft.py topic ID` for the offer link.")
 

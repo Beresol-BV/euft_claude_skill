@@ -39,6 +39,9 @@ class TestEuft(unittest.TestCase):
         self.assertIn("HORIZON-CL6-2099-01-EXAMPLE-01", out)
         self.assertNotIn("STALE", out)
         self.assertIn("1 stale entries dropped", out)
+        self.assertIn("cascade funding by EXAMPLE: Open call 2", out)
+        self.assertIn("/competitive-calls-cs/17001", out)
+        self.assertNotIn("example.org/empty", out)
 
     def test_tenders_keep_only_future_dates(self):
         euft.call = lambda *a, **k: json.loads((FIX / "tenders.json").read_text())

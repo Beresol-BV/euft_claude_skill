@@ -29,6 +29,7 @@ from this file, trust the page and tell the user.
 | Messages | `/participant/PIC/messages` | Portal notices: read them in the audit |
 | Archived documents | `/participant/PIC/documents` | Uploaded supporting documents |
 | **Public profile** | `/screen/how-to-participate/org-details/PIC` | What coordinators see: description, keywords, published offers. A logged-in self-registrant sees **Edit** for description and keywords |
+| Cascade call (a funded project's own call) | `/screen/opportunities/competitive-calls-cs/<callccm2Id>` | The `url` in the search index uses `ccm2Id` instead and opens an empty page |
 | Topic | `/screen/opportunities/topic-details/<topic id in lowercase>` | Uppercase ids redirect (in JavaScript) to "Page not found", even though a plain HTTP request returns 200 |
 | Topic announcements | `/screen/how-to-participate/topic-announcements/<ccm2Id>` | The partner-search list of a topic, with **Add** for a new offer. `euft.py topic ID` prints the ccm2Id and this link |
 
